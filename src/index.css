@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) rotate(-12deg) scale(1.8);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-12deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-12deg) scale(1);
+  }
+}
+
+.animate-stamp {
+  animation: stamp-in 220ms ease-out;
+}
+
+/* torn edge effect at the bottom of each ticket stub */
+.torn-edge {
+  mask-image: linear-gradient(to bottom, black calc(100% - 8px), transparent calc(100% - 8px)),
+    repeating-linear-gradient(
+      -45deg,
+      black 0,
+      black 4px,
+      transparent 4px,
+      transparent 8px
+    );
+  -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 8px), transparent calc(100% - 8px));
+}
